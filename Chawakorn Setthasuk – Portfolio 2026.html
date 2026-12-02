@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chawakorn Setthasuk – Portfolio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --paper:#e9e4d8; --paper2:#d8d2c3; --ink:#1b1a18; --grey:#8d8a84; --soft:#b9b4a8;
+  --accent:#8a3a3a; --trace:rgba(240,236,226,.16); --line:rgba(233,228,216,.22);
+  --script:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font:400 28px/1 var(--script);text-decoration:none}
+nav{display:flex;gap:22px;font-size:14px}
+nav a{text-decoration:none;color:var(--soft);padding:6px 0}
+nav a:hover{color:var(--paper)}
+.script{font-family:var(--script);font-weight:400;line-height:1;margin:0}
+section{padding:72px 0 0}
+/* hero */
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center;padding-top:56px}
+.folder{position:relative;background:var(--paper);color:var(--ink);padding:44px 36px 36px;margin-top:34px;border-radius:0 10px 6px 6px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.folder::before{content:"";position:absolute;left:0;top:-34px;width:62%;height:36px;background:var(--paper);border-radius:12px 22px 0 0}
+.tab{position:absolute;left:18px;top:-26px;font-size:13px;color:#6f6b62;letter-spacing:.02em}
+.sheet{background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08);padding:30px 26px 24px}
+.sheet .script{font-size:clamp(64px,10vw,124px);color:#8a877f}
+.sheet .yr{font:400 clamp(26px,4vw,40px)/1 Georgia,"Times New Roman",serif;margin:6px 0 0 4px}
+.by{font-size:13px;margin:26px 0 0;color:#4a4740}
+.contact{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:22px;color:#4a4740}
+.contact a{text-decoration:none;border-bottom:1px solid rgba(0,0,0,.25)}
+.pola{position:relative;background:#f4f1e8;padding:14px 14px 54px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(0,0,0,.65);max-width:300px;margin:0 auto}
+.pola img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
+.pola::before{content:"";position:absolute;top:-22px;right:34px;width:22px;height:64px;border:3px solid #9b9b9b;border-radius:12px;transform:rotate(8deg);border-bottom-color:transparent}
+.pola p{position:absolute;bottom:16px;left:0;right:0;margin:0;text-align:center;font:400 24px/1 var(--script);color:#4a4740}
+.tagline{max-width:520px;color:var(--soft);margin:36px 0 0}
+/* binder */
+h2.script{font-size:clamp(56px,9vw,104px);color:var(--paper)}
+.binder{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.6);margin-top:12px}
+.binder::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(0,0,0,.18);transform:translateX(-1px)}
+.binder::after{content:"";position:absolute;left:calc(50% - 9px);top:12%;bottom:12%;width:18px;background:radial-gradient(circle at 50% 50%,#6c6a64 0 5px,transparent 6px) 0 0/18px 33.33% repeat-y;opacity:.7}
+.page{padding:40px 38px}
+.page h3{font:700 13px/1.3 var(--sans);margin:22px 0 6px;color:#3d3a34}
+.page h3:first-child{margin-top:0}
+.page p,.page li{font-size:14px;color:#37342e;margin:0 0 8px}
+.page ul{padding:0;margin:0;list-style:none}
+.page .big{font-size:18px;line-height:1.55;font-family:Georgia,"Times New Roman",serif;color:#26231e}
+/* works */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.filters button{font:500 14px var(--sans);background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:30px}
+.card{background:var(--paper);color:var(--ink);padding:18px 18px 22px;box-shadow:0 20px 40px rgba(0,0,0,.55)}
+.card:nth-child(odd){transform:rotate(-.5deg)}.card:nth-child(even){transform:rotate(.5deg)}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;font-size:13px;color:#7b776c;background:repeating-linear-gradient(135deg,#dcd6c7 0 12px,#d2ccbc 12px 24px);border:1px dashed #a8a292;margin-bottom:16px}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#f4f1e8;background:var(--accent);padding:2px 12px;border-radius:999px}
+.card h3{font:700 19px/1.25 var(--sans);margin:10px 0 2px}
+.meta{font-size:13px;color:#6f6b62;margin:0 0 12px}
+.res{font-size:15px;margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+details{border-top:1px solid rgba(0,0,0,.15);padding-top:10px;font-size:14px;color:#37342e}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0}
+/* timeline */
+.trace{background:var(--trace);backdrop-filter:blur(6px);border:1px solid var(--line);padding:34px 34px 20px;margin-top:12px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl time{color:var(--grey);font-size:14px}
+.tl b{display:block}
+.tl span{color:var(--soft);font-size:14px}
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:20px}
+.note{position:relative;background:var(--paper2);color:var(--ink);padding:26px 22px 22px;box-shadow:0 16px 30px rgba(0,0,0,.5)}
+.note::before{content:"";position:absolute;top:-10px;left:calc(50% - 40px);width:80px;height:22px;background:rgba(255,255,255,.45)}
+.note:nth-child(1){transform:rotate(-1.2deg)}.note:nth-child(2){transform:rotate(.8deg)}.note:nth-child(3){transform:rotate(-.5deg)}
+.note h3{font:700 16px/1.3 var(--sans);margin:0 0 2px}
+.note .meta{margin-bottom:8px}
+.note p{font-size:14px;margin:0 0 6px;color:#37342e}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:1px solid var(--line);margin-top:20px}
+.skills div{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
+.skills h3{font:400 28px/1 var(--script);margin:0 0 10px}
+.skills p{margin:0;color:var(--soft);font-size:14px}
+/* contact */
+.end{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:72px 0 56px}
+.end .script{font-size:clamp(52px,8vw,92px)}
+.end p{color:var(--soft);margin:18px 0 0}
+.end a{font-size:18px}
+.tag{background:var(--paper);color:var(--ink);border-radius:50%;aspect-ratio:1.5/1;display:grid;place-content:center;text-align:center;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,.6);transform:rotate(-4deg);max-width:340px;justify-self:center;width:100%}
+.tag .script{font-size:42px;color:#8a877f}
+.tag p{color:#4a4740;margin:8px 0 0;font-size:13px}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:18px 0}
+@media (max-width:820px){
+  .hero,.end{grid-template-columns:1fr}
+  .binder{grid-template-columns:1fr}.binder::before,.binder::after{display:none}
+  .page{padding:30px 24px}
+  .tl li{grid-template-columns:1fr;gap:2px}
+  .trace{padding:24px 20px 12px}
+  nav{gap:16px}
+}
+@media (max-width:480px){.folder{padding:40px 16px 24px}.sheet{padding:22px 16px}.pola{max-width:250px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Chawakorn Setthasuk</a>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#works">Works</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div class="folder">
+      <span class="tab">Marketing, AE and Branding</span>
+      <div class="sheet">
+        <h1 class="script">Portfolio</h1>
+        <p class="yr">2026</p>
+        <p class="by">Designed by Chawakorn Setthasuk</p>
+        <div class="contact">
+          <a href="mailto:2547chawakorn@gmail.com">2547chawakorn@gmail.com</a>
+          <a href="tel:0647985408">064-798-5408</a>
+        </div>
+      </div>
+    </div>
+    <figure class="pola" style="margin-top:34px">
+      <img src="data:image/jpeg;base64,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" alt="Portrait of Chawakorn Setthasuk" width="198" height="257">
+      <p>Chawakorn</p>
+    </figure>
+  </div>
+  <p class="tagline">Final-year PPE student at Thammasat University. I plan campaigns, handle clients and build brands, from the first brief to the published piece.</p>
+</div>
+
+<section id="about"><div class="wrap">
+  <h2 class="script">About me</h2>
+  <div class="binder">
+    <div class="page">
+      <p class="big">I’m a final-year student at Thammasat University, graduating in December 2026, and I’m looking for a role in marketing or strategic communication.</p>
+      <p>Over the past year I’ve interned at the Bank of Thailand, Prink Creation and KAT Entertainment. Outside class I founded a charity merchandise brand and led communications for a student group. I also use AI tools to speed up drafting, editing and routine tasks.</p>
+    </div>
+    <div class="page">
+      <h3>education</h3>
+      <p>Thammasat University, College of Interdisciplinary Studies<br>BA in Philosophy, Politics and Economics (PPE)<br>GPAX 3.44, Aug 2023 to present, expected graduation December 2026</p>
+      <h3>language</h3>
+      <p>Thai (native)<br>English (conversational)</p>
+      <h3>software</h3>
+      <ul><li>Microsoft Office (Excel: VLOOKUP, data analysis)</li><li>Google Workspace</li><li>Adobe Photoshop and Illustrator</li><li>LINE Official Account, Meta Business Suite, TikTok Business Center</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <h2 class="script">Works</h2>
+  <div class="filters" role="group" aria-label="Filter works by role">
+    <button type="button" aria-pressed="true" data-f="all">All</button>
+    <button type="button" aria-pressed="false" data-f="Marketing">Marketing</button>
+    <button type="button" aria-pressed="false" data-f="AE">AE</button>
+    <button type="button" aria-pressed="false" data-f="Branding">Branding</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2 class="script">Experience</h2>
+  <div class="trace"><ul class="tl">
+    <li><time>Aug 2026 to present</time><div><b>Public Relations Communications Intern</b><span>Bank of Thailand</span></div></li>
+    <li><time>Jun to Jul 2026</time><div><b>AE Intern</b><span>Prink Creation Co., Ltd.</span></div></li>
+    <li><time>Jan to May 2026</time><div><b>Marketing and Online</b><span>KAT Entertainment Co., Ltd.</span></div></li>
+    <li><time>May to Jul 2023</time><div><b>General Administrative Staff</b><span>Plus Property Co., Ltd.</span></div></li>
+  </ul></div>
+  <div class="notes">
+    <article class="note"><h3>President, PPE ASA</h3><p class="meta">Thammasat University, Aug to Dec 2025</p><p>Led 50+ volunteers on environmental activities, including planting 150+ mangrove trees.</p></article>
+    <article class="note"><h3>President, PPE Case Club</h3><p class="meta">College of Interdisciplinary Studies, Aug 2024 to Apr 2025</p><p>Led the faculty’s official case competition club and grew an active group of 20+ members who competed in external case competitions.</p></article>
+    <article class="note"><h3>Head of Academic Affairs and Co-Head of PR</h3><p class="meta">CIS Student Committee, May 2024 to Apr 2025</p><p>Ran 10+ academic projects, processed 100+ official documents and acted as the main liaison between the committee and the faculty.</p></article>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2 class="script">Skills</h2>
+  <div class="skills">
+    <div><h3>Marketing</h3><p>Social media planning, paid ads on Meta and TikTok, event marketing, KOL and influencer coordination, performance analysis.</p></div>
+    <div><h3>Accounts</h3><p>Client communication, briefing, cross-team coordination, delivery from brief to public release.</p></div>
+    <div><h3>Branding</h3><p>Brand communications, merchandise brand building, video and graphic content, Photoshop and Illustrator.</p></div>
+    <div><h3>Data and AI</h3><p>Excel (VLOOKUP, data analysis), AI tools for content creation, data analysis, task automation and website code generation.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="end">
+    <div>
+      <h2 class="script">Let’s work together</h2>
+      <p>Open to marketing, account executive and branding roles.</p>
+      <p><a href="mailto:2547chawakorn@gmail.com">2547chawakorn@gmail.com</a><br><a href="tel:0647985408">064-798-5408</a><br>LinkedIn: Chawakorn Setthasuk</p>
+    </div>
+    <div class="tag"><div><p class="script">Chawakorn Setthasuk</p><p>Bangkok, Thailand</p></div></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Portfolio 2026, Chawakorn Setthasuk</div></footer>
+
+<script>
+const works=[
+ {t:"Marketing",n:"KAT Entertainment",r:"Marketing and Online",d:"Jan to May 2026",
+  res:"Grand opening fully booked. 100+ influencers and KOLs coordinated at launch. THB 100,000 a month in Meta and TikTok ads managed.",
+  what:"Set up the Instagram, Facebook, LINE and TikTok accounts from scratch, wrote the social media plan, designed video and graphic content and ran event marketing for the grand opening."},
+ {t:"AE",n:"Prink Creation",r:"AE Intern",d:"Jun to Jul 2026",
+  res:"4 pieces of work delivered with 12 KOLs, on projects with a combined budget of THB 800,000+.",
+  what:"Account executive on 2+ client projects. Linked clients and internal teams to keep delivery on schedule and managed three corporate presentation videos from briefing to public release."},
+ {t:"Marketing",n:"Bank of Thailand",r:"Public Relations Communications Intern",d:"Aug 2026 to present",
+  res:"20+ video and graphic pieces produced and published for the bank’s channels.",
+  what:"Filmed, edited and published video and graphic content, led the short recap videos for AM2026 Thailand and analyzes performance across the bank’s digital platforms."},
+ {t:"Branding",n:"TU WEAR",r:"Founder",d:"Jun to Dec 2025",
+  res:"1,000+ sales, with proceeds going to Thammasat Hospital.",
+  what:"Founded a student-led charity merchandise brand and ran it end to end, from design to operations."},
+ {t:"Branding",n:"Case of Thammasat (COT)",r:"Head of Corporate Communication",d:"Jul 2025 to Jun 2026",
+  res:"Instagram reach grew to 1M+. A forum delivered with 700+ attendees.",
+  what:"Led brand communications and worked to improve team and content performance."}
+];
+const grid=document.getElementById("grid");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(f){
+  grid.innerHTML=works.filter(w=>f==="all"||w.t===f).map(w=>
+   '<article class="card"><div class="ph">Image placeholder<br>Add a project visual here</div>'+
+   '<span class="pill">'+esc(w.t)+'</span><h3>'+esc(w.n)+'</h3><p class="meta">'+esc(w.r)+', '+esc(w.d)+'</p>'+
+   '<p class="res">'+esc(w.res)+'</p><details><summary>What I did</summary><p>'+esc(w.what)+'</p></details></article>').join("");
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render(b.dataset.f);
+}));
+render("all");
+</script>
+</body>
+</html>
