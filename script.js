@@ -126,8 +126,16 @@ function creativeHtml(c){
   return '<article class="card">'+(c.link ? '<a href="'+esc(c.link)+'" target="_blank" rel="noopener">'+inner+'</a>' : inner)+'</article>';
 }
 
-const grid = document.getElementById("grid"), cgrid = document.getElementById("creative-grid");
-const caseEl = document.getElementById("case"), lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+/* สร้างกล่องหน้าต่างให้เองถ้า index.html ไม่มี (กันเว็บพังเมื่อไฟล์ไม่ตรงชุดกัน) */
+function ensure(id, cls){
+  let el = document.getElementById(id);
+  if(!el){ el = document.createElement("dialog"); el.id = id; if(cls) el.className = cls; document.body.appendChild(el); }
+  return el;
+}
+const grid = document.getElementById("grid"), cgrid = document.getElementById("creative-grid") || document.createElement("div");
+const caseEl = ensure("case","case"), lb = ensure("lb");
+if(!lb.querySelector("img")) lb.appendChild(document.createElement("img"));
+const lbImg = lb.querySelector("img");
 function render(f){
   grid.innerHTML = works.map((w,k) => ({w,k})).filter(o => f==="all" || o.w.t===f).map(o => cardHtml(o.w, o.k)).join("");
 }
