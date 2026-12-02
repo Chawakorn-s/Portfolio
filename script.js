@@ -1,6 +1,7 @@
 /* =====================================================================
    แก้ผลงานที่นี่ (ไฟล์เดียวควบคุมส่วน Works และ Creative work)
    ---------------------------------------------------------------------
+   id    = ชื่อสั้นภาษาอังกฤษสำหรับลิงก์หน้าผลงาน (case.html#kat) ห้ามซ้ำ ไม่มีเว้นวรรค
    t     = หมวด: Marketing / AE / Branding (ต้องสะกดตรงนี้เท่านั้น ปุ่มกรองจับคู่ตามคำนี้)
    n,r,d = ชื่อโปรเจกต์ / ตำแหน่ง / ช่วงเวลา
    res   = ผลลัพธ์ที่เป็นตัวเลข     what = สิ่งที่ทำ
@@ -12,7 +13,7 @@
    เพิ่มเคสใหม่: คัดลอกก้อน {...} หนึ่งก้อนไปวางต่อท้าย แล้วแก้ข้อความ (อย่าลืมจุลภาค)
    ===================================================================== */
 const works = [
- {t:"Marketing", n:"KAT Entertainment", r:"Marketing and Online", d:"Jan to May 2026",
+ {id:"kat", t:"Marketing", n:"KAT Entertainment", r:"Marketing and Online", d:"Jan to May 2026",
   dir:"kat", cover:"kat/kat-1",
   res:"Grand opening fully booked. 100+ influencers and KOLs coordinated at launch. THB 100,000 a month in Meta and TikTok ads managed.",
   what:"Set up the Instagram, Facebook, LINE and TikTok accounts from scratch, wrote the social media plan, produced graphics, photography and short-form video, prepared influencer briefs, tracked reach, engagement and conversion, and ran event marketing for the grand opening.",
@@ -30,7 +31,7 @@ const works = [
   ],
   links:[{label:"Sample influencer brief (Google Drive)", url:"https://drive.google.com/file/d/1DeLJJouxSUiNWI35M1ASUy0V45NvQiM9/view?usp=share_link"}]},
 
- {t:"AE", n:"Prink Creation", r:"AE Intern", d:"Jun to Jul 2026",
+ {id:"prink", t:"AE", n:"Prink Creation", r:"AE Intern", d:"Jun to Jul 2026",
   dir:"prink", cover:"prink/prink_AE_RK11",
   res:"4 pieces of work delivered with 12 KOLs; the projects had a combined budget of THB 800,000+.",
   what:"Account executive on 2+ client projects. Linked clients and internal teams to keep delivery on schedule and managed three corporate presentation videos from briefing to public release.",
@@ -43,7 +44,7 @@ const works = [
     files:["prink_AE_intern","prink_AE_DOA"]}
   ], links:[]},
 
- {t:"Marketing", n:"Bank of Thailand", r:"Public Relations Communications Intern", d:"Aug 2026 to present",
+ {id:"bot", t:"Marketing", n:"Bank of Thailand", r:"Public Relations Communications Intern", d:"Aug 2026 to present",
   dir:"bot", cover:"bot/bot-3",
   res:"20+ video and graphic pieces produced and published for the bank’s channels.",
   what:"Filmed, edited and published video and graphic content, led the short recap videos for AM2026 Thailand and analyzes performance across the bank’s digital platforms.",
@@ -55,15 +56,15 @@ const works = [
   ],
   links:[{label:"Video work from the internship (Google Drive folder)", url:"https://drive.google.com/drive/folders/1AbOzlWIAn7H0bMDyC0gg4x-9-EqxwtIS?usp=share_link"}]},
 
- {t:"Branding", n:"TU WEAR", r:"Founder", d:"Jun to Dec 2025", dir:"", cover:"",
+ {id:"tuwear", t:"Branding", n:"TU WEAR", r:"Founder", d:"Jun to Dec 2025", dir:"", cover:"",
   res:"1,000+ sales, with proceeds going to Thammasat Hospital.",
   what:"Founded a student-led charity merchandise brand and ran it end to end, from design to operations.", groups:[], links:[]},
 
- {t:"Branding", n:"Case of Thammasat (COT)", r:"Head of Corporate Communication", d:"Jul 2025 to Jun 2026", dir:"", cover:"",
+ {id:"cot", t:"Branding", n:"Case of Thammasat (COT)", r:"Head of Corporate Communication", d:"Jul 2025 to Jun 2026", dir:"", cover:"",
   res:"Instagram reach grew to 1M+. A forum delivered with 700+ attendees.",
   what:"Led brand communications and produced all media for the club (graphics, video and written content), and mentored the communication team on design quality. The club’s events, such as Thammasat Forum 2026 and Thammasat Startup 2026, bring in nationally known speakers.", groups:[], links:[]},
 
- {t:"Branding", n:"PPE Debate 1st", r:"Project Manager", d:"Feb to Apr 2025", dir:"", cover:"",
+ {id:"debate", t:"Branding", n:"PPE Debate 1st", r:"Project Manager", d:"Feb to Apr 2025", dir:"", cover:"",
   res:"Prize pool of THB 10,000+, and the event ran again for a second edition.",
   what:"Started the first debate competition for PPE and Thammasat students, managed topics and team coordination, and designed the main graphics and poster for the event.", groups:[], links:[]}
 ];
@@ -105,12 +106,12 @@ function media(dir, f, alt){
   if(isVideo(f)) return '<figure><video class="vid" controls preload="metadata" playsinline src="'+esc(BASE+p)+'" onerror="vidFail(this)"></video></figure>';
   return '<figure>' + img(p, alt, "thumb") + '</figure>';
 }
-function caseHtml(w){
+function caseHtml(w, page){
   const groups = (w.groups||[]).map(g =>
     '<section class="grp"><h3>'+esc(g.h)+'</h3>'+(g.p?'<p>'+esc(g.p)+'</p>':'')+
     (g.files && g.files.length ? '<div class="gal">'+g.files.map(f => media(w.dir, f, g.h)).join("")+'</div>' : '')+'</section>').join("");
   const links = (w.links||[]).map(l => '<p class="lk"><a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a></p>').join("");
-  return '<button class="x" type="button" onclick="this.closest(\'dialog\').close()">Close</button>'+
+  return (page ? '<a class="x" href="index.html#works">Back to works</a>' : '')+
     '<span class="pill">'+esc(w.t)+'</span><h2 class="script cs-title">'+esc(w.n)+'</h2>'+
     '<p class="meta">'+esc(w.r)+', '+esc(w.d)+'</p><p class="res">'+esc(w.res)+'</p><p class="what">'+esc(w.what)+'</p>'+links+groups;
 }
@@ -118,7 +119,7 @@ function cardHtml(w, k){
   const pic = w.cover ? img(w.cover, w.n, "cover") : '<div class="miss">Add a cover image</div>';
   return '<article class="card"><div class="cv">'+pic+'</div><span class="pill">'+esc(w.t)+'</span><h3>'+esc(w.n)+'</h3>'+
     '<p class="meta">'+esc(w.r)+', '+esc(w.d)+'</p><p class="res">'+esc(w.res)+'</p>'+
-    '<button class="open" type="button" data-i="'+k+'">View case study</button></article>';
+    '<a class="open" href="case.html#'+esc(w.id)+'">View case study</a></article>';
 }
 function creativeHtml(c){
   const pic = c.img ? img("creative/"+c.img, c.h, "cover") : '<div class="miss">Add an image or link</div>';
@@ -126,26 +127,18 @@ function creativeHtml(c){
   return '<article class="card">'+(c.link ? '<a href="'+esc(c.link)+'" target="_blank" rel="noopener">'+inner+'</a>' : inner)+'</article>';
 }
 
-/* สร้างกล่องหน้าต่างให้เองถ้า index.html ไม่มี (กันเว็บพังเมื่อไฟล์ไม่ตรงชุดกัน) */
-function ensure(id, cls){
-  let el = document.getElementById(id);
-  if(!el){ el = document.createElement("dialog"); el.id = id; if(cls) el.className = cls; document.body.appendChild(el); }
-  return el;
-}
-const grid = document.getElementById("grid"), cgrid = document.getElementById("creative-grid") || document.createElement("div");
-const caseEl = ensure("case","case"), lb = ensure("lb");
+/* กล่องขยายรูป (สร้างให้เองถ้าไม่มีในหน้า) */
+const lb = document.getElementById("lb") || (() => { const d = document.createElement("dialog"); d.id = "lb"; document.body.appendChild(d); return d; })();
 if(!lb.querySelector("img")) lb.appendChild(document.createElement("img"));
 const lbImg = lb.querySelector("img");
+const grid = document.getElementById("grid"), cgrid = document.getElementById("creative-grid");
 function render(f){
+  if(!grid) return;
   grid.innerHTML = works.map((w,k) => ({w,k})).filter(o => f==="all" || o.w.t===f).map(o => cardHtml(o.w, o.k)).join("");
 }
-cgrid.innerHTML = creative.map(creativeHtml).join("");
-grid.addEventListener("click", e => {
-  const b = e.target.closest(".open"); if(!b) return;
-  caseEl.innerHTML = caseHtml(works[+b.dataset.i]); caseEl.showModal(); caseEl.scrollTop = 0;
-});
-caseEl.addEventListener("click", e => {
-  const t = e.target.closest("img.thumb"); if(!t) return;
+if(cgrid) cgrid.innerHTML = creative.map(creativeHtml).join("");
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("img.thumb"); if(!t) return;
   lbImg.src = t.src; lbImg.alt = t.alt; lb.showModal();
 });
 lb.addEventListener("click", () => lb.close());

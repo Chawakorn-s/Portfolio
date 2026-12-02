@@ -133,3 +133,11 @@ dialog.case::backdrop,dialog#lb::backdrop{background:rgba(0,0,0,.82)}
 dialog#lb{background:transparent;border:0;padding:0;max-width:96vw;max-height:96vh;overflow:visible}
 dialog#lb img{display:block;max-width:96vw;max-height:94vh;object-fit:contain;cursor:zoom-out}
 @media (max-width:600px){dialog.case{padding:20px 16px}.gal{columns:2 140px}}
+
+a.open{display:inline-block;text-decoration:none;margin-top:6px}
+a.x{text-decoration:none;display:inline-block}
+.tl a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--grey)}
+.tl a:hover{text-decoration-color:var(--paper)}
+.casepage{position:relative;background:var(--paper);color:var(--ink);padding:34px;margin:44px auto 56px;max-width:980px;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.casepage .x{float:none;position:static;margin-bottom:14px}
+@media (max-width:600px){.casepage{padding:20px 16px;margin-top:24px}}
