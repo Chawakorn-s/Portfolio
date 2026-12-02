@@ -1,38 +1,148 @@
-/* ===== แก้ผลงานที่นี่ =====
-   t = หมวด (Marketing / AE / Branding), n = ชื่อโปรเจกต์/บริษัท, r = ตำแหน่ง, d = ช่วงเวลา
-   res = ผลลัพธ์ (ตัวเลข), what = สิ่งที่ทำ, img = รูปงาน เช่น "assets/works/kat-1.jpg" (ไม่ใส่ = ช่อง placeholder)
-   เพิ่มเคสใหม่: คัดลอกก้อน {...} หนึ่งก้อนแล้วแก้ข้อความ อย่าลืมจุลภาค (,) ระหว่างก้อน */
-const works=[
- {t:"Marketing",img:"",n:"KAT Entertainment",r:"Marketing and Online",d:"Jan to May 2026",
+/* =====================================================================
+   แก้ผลงานที่นี่ (ไฟล์เดียวควบคุมส่วน Works และ Creative work)
+   ---------------------------------------------------------------------
+   t     = หมวด: Marketing / AE / Branding (ต้องสะกดตรงนี้เท่านั้น ปุ่มกรองจับคู่ตามคำนี้)
+   n,r,d = ชื่อโปรเจกต์ / ตำแหน่ง / ช่วงเวลา
+   res   = ผลลัพธ์ที่เป็นตัวเลข     what = สิ่งที่ทำ
+   dir   = ชื่อโฟลเดอร์รูปใน assets/works/ (เช่น "kat")
+   cover = รูปปก เช่น "kat/kat-1" (ไม่ต้องใส่นามสกุล ระบบลอง jpg/JPG/jpeg/png ให้เอง)
+   groups= กลุ่มภาพ/วิดีโอ: {h:หัวข้อ, p:คำอธิบายสั้น, files:[ชื่อไฟล์...]}
+           รูป: ใส่ชื่อไม่ต้องมีนามสกุล  วิดีโอ: ต้องใส่ .mp4 เช่น "kat-17.mp4"
+   links = ลิงก์ภายนอก {label, url}
+   เพิ่มเคสใหม่: คัดลอกก้อน {...} หนึ่งก้อนไปวางต่อท้าย แล้วแก้ข้อความ (อย่าลืมจุลภาค)
+   ===================================================================== */
+const works = [
+ {t:"Marketing", n:"KAT Entertainment", r:"Marketing and Online", d:"Jan to May 2026",
+  dir:"kat", cover:"kat/kat-1",
   res:"Grand opening fully booked. 100+ influencers and KOLs coordinated at launch. THB 100,000 a month in Meta and TikTok ads managed.",
-  what:"Set up the Instagram, Facebook, LINE and TikTok accounts from scratch, wrote the social media plan, designed video and graphic content and ran event marketing for the grand opening."},
- {t:"AE",img:"",n:"Prink Creation",r:"AE Intern",d:"Jun to Jul 2026",
-  res:"4 pieces of work delivered with 12 KOLs, on projects with a combined budget of THB 800,000+.",
-  what:"Account executive on 2+ client projects. Linked clients and internal teams to keep delivery on schedule and managed three corporate presentation videos from briefing to public release."},
- {t:"Marketing",img:"",n:"Bank of Thailand",r:"Public Relations Communications Intern",d:"Aug 2026 to present",
+  what:"Set up the Instagram, Facebook, LINE and TikTok accounts from scratch, wrote the social media plan, produced graphics, photography and short-form video, prepared influencer briefs, tracked reach, engagement and conversion, and ran event marketing for the grand opening.",
+  groups:[
+   {h:"Graphics for the venue", p:"Posters and lineup graphics I designed for the venue’s events and social channels.",
+    files:["kat-1","kat-11","kat-12","kat-13","kat-15"]},
+   {h:"Video content", p:"Short-form videos I shot, edited and published.",
+    files:["kat-17.mp4","kat-18.mp4","kat-19.mp4","kat-20.mp4","kat-21.mp4"]},
+   {h:"KOL and model photography", p:"Photos I took of models and KOLs during the event.",
+    files:["kat-4","kat-5","kat-6"]},
+   {h:"Monthly reports and data analysis", p:"Monthly performance summaries and analysis of the results.",
+    files:["kat-22","kat-23","kat-24","kat-25","kat-26"]},
+   {h:"Behind the scenes and planning", p:"The working atmosphere and event planning.",
+    files:["kat-2","kat-3","kat-7","kat-8","kat-9","kat-10","kat-14"]}
+  ],
+  links:[{label:"Sample influencer brief (Google Drive)", url:"https://drive.google.com/file/d/1DeLJJouxSUiNWI35M1ASUy0V45NvQiM9/view?usp=share_link"}]},
+
+ {t:"AE", n:"Prink Creation", r:"AE Intern", d:"Jun to Jul 2026",
+  dir:"prink", cover:"prink/prink_AE_RK11",
+  res:"4 pieces of work delivered with 12 KOLs; the projects had a combined budget of THB 800,000+.",
+  what:"Account executive on 2+ client projects. Linked clients and internal teams to keep delivery on schedule and managed three corporate presentation videos from briefing to public release.",
+  groups:[
+   {h:"Brand events: Phi Ta Khon (Loei) and Awakening BKK 2026 (Song Wat)", p:"On site as an AE intern, looking after the client and the overall event for the Ruang Khao (RK) brand.",
+    files:["prink_AE_RK1","prink_AE_RK2","prink_AE_RK3","prink_AE_RK4","prink_AE_RK5","prink_AE_RK6","prink_AE_RK7","prink_AE_RK8","prink_AE_RK9","prink_AE_RK10","prink_AE_RK11","prink_AE_RK12"]},
+   {h:"Furano: promotional shoot at Siam", p:"Trained as an AE and KOL specialist: oversaw the overall job, joined the promo shoot at Siam and supported the creative team.",
+    files:["prink_AE_Furano1","prink_AE_Furano2","prink_AE_Furano3","prink_AE_Furano4","prink_AE_Furano5"]},
+   {h:"Internship life", p:"The everyday atmosphere of the internship.",
+    files:["prink_AE_intern","prink_AE_DOA"]}
+  ], links:[]},
+
+ {t:"Marketing", n:"Bank of Thailand", r:"Public Relations Communications Intern", d:"Aug 2026 to present",
+  dir:"bot", cover:"bot/bot-3",
   res:"20+ video and graphic pieces produced and published for the bank’s channels.",
-  what:"Filmed, edited and published video and graphic content, led the short recap videos for AM2026 Thailand and analyzes performance across the bank’s digital platforms."},
- {t:"Branding",img:"",n:"TU WEAR",r:"Founder",d:"Jun to Dec 2025",
+  what:"Filmed, edited and published video and graphic content, led the short recap videos for AM2026 Thailand and analyzes performance across the bank’s digital platforms.",
+  groups:[
+   {h:"BOT Highlight: AM2026 (IMF–World Bank Group Annual Meetings)", p:"Shot and edited video on every day of the event, published fast to keep up with the situation, build engagement and win attention from other media.", files:[]},
+   {h:"Khon Thai Chai Ngoen Pen campaign", p:"A short-video contest on TikTok, run with TikTok. I looked after the campaign and its online promotion under a senior mentor, and designed the sample content, the clip guidelines and the PR from the start.", files:[]},
+   {h:"Homegrown", p:"Shot and edited the video and planned how a person representing the Bank of Thailand is presented.", files:[]},
+   {h:"Behind the scenes", p:"On site and on the job.", files:["bot-1","bot-2","bot-3","bot-4","bot-5","bot-6","bot-7"]}
+  ],
+  links:[{label:"Video work from the internship (Google Drive folder)", url:"https://drive.google.com/drive/folders/1AbOzlWIAn7H0bMDyC0gg4x-9-EqxwtIS?usp=share_link"}]},
+
+ {t:"Branding", n:"TU WEAR", r:"Founder", d:"Jun to Dec 2025", dir:"", cover:"",
   res:"1,000+ sales, with proceeds going to Thammasat Hospital.",
-  what:"Founded a student-led charity merchandise brand and ran it end to end, from design to operations."},
- {t:"Branding",img:"",n:"Case of Thammasat (COT)",r:"Head of Corporate Communication",d:"Jul 2025 to Jun 2026",
+  what:"Founded a student-led charity merchandise brand and ran it end to end, from design to operations.", groups:[], links:[]},
+
+ {t:"Branding", n:"Case of Thammasat (COT)", r:"Head of Corporate Communication", d:"Jul 2025 to Jun 2026", dir:"", cover:"",
   res:"Instagram reach grew to 1M+. A forum delivered with 700+ attendees.",
-  what:"Led brand communications and worked to improve team and content performance."}
+  what:"Led brand communications and produced all media for the club (graphics, video and written content), and mentored the communication team on design quality. The club’s events, such as Thammasat Forum 2026 and Thammasat Startup 2026, bring in nationally known speakers.", groups:[], links:[]},
+
+ {t:"Branding", n:"PPE Debate 1st", r:"Project Manager", d:"Feb to Apr 2025", dir:"", cover:"",
+  res:"Prize pool of THB 10,000+, and the event ran again for a second edition.",
+  what:"Started the first debate competition for PPE and Thammasat students, managed topics and team coordination, and designed the main graphics and poster for the event.", groups:[], links:[]}
 ];
-const grid=document.getElementById("grid");
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function render(f){
-  grid.innerHTML=works.filter(w=>f==="all"||w.t===f).map(w=>{
-    const pic=w.img
-      ? '<img class="shot" src="'+esc(w.img)+'" alt="'+esc(w.n)+'" loading="lazy">'
-      : '<div class="ph">Image placeholder<br>Add a project visual here</div>';
-    return '<article class="card">'+pic+
-      '<span class="pill">'+esc(w.t)+'</span><h3>'+esc(w.n)+'</h3><p class="meta">'+esc(w.r)+', '+esc(w.d)+'</p>'+
-      '<p class="res">'+esc(w.res)+'</p><details><summary>What I did</summary><p>'+esc(w.what)+'</p></details></article>';
-  }).join("");
+
+const creative = [
+ {h:"Content video (work)", img:"", link:""},
+ {h:"Content video (personal TikTok)", img:"", link:""},
+ {h:"Social media work", img:"", link:""},
+ {h:"Logo design", img:"", link:""},
+ {h:"Banner and poster design", img:"", link:""},
+ {h:"Ads and marketing", img:"", link:""}
+];
+
+/* ======================= โค้ดส่วนนี้ไม่ต้องแก้ ======================= */
+const BASE = "assets/works/";
+const EXT = ["jpg","JPG","jpeg","JPEG","png","PNG","webp"];
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const hasExt = f => /\.[A-Za-z0-9]{2,4}$/.test(f);
+const isVideo = f => /\.(mp4|mov|webm)$/i.test(f);
+
+function img(path, alt, cls){
+  const x = hasExt(path), name = path.split("/").pop();
+  return '<img class="'+cls+'" src="'+esc(BASE+(x?path:path+"."+EXT[0]))+'" data-base="'+(x?"":esc(BASE+path))+
+    '" data-i="0" data-name="'+esc(name)+'" alt="'+esc(alt)+'" loading="lazy" onerror="imgFail(this)">';
 }
-document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+/* ถ้าโหลดรูปไม่ได้ ลองนามสกุลถัดไป (กันปัญหา .JPG/.jpg) ถ้าหมดแล้วแสดงกล่องบอกชื่อไฟล์ที่ต้องใส่ */
+function imgFail(el){
+  const base = el.dataset.base;
+  if(base){ const i = +el.dataset.i + 1; if(i < EXT.length){ el.dataset.i = i; el.src = base+"."+EXT[i]; return; } }
+  const d = document.createElement("div"); d.className = "miss"; d.textContent = "Add " + (el.dataset.name || "image");
+  el.replaceWith(d);
+}
+function vidFail(el){
+  const d = document.createElement("div"); d.className = "miss";
+  d.textContent = "Add " + el.getAttribute("src").split("/").pop() + " (mp4)"; el.replaceWith(d);
+}
+function media(dir, f, alt){
+  const p = dir + "/" + f;
+  if(isVideo(f)) return '<figure><video class="vid" controls preload="metadata" playsinline src="'+esc(BASE+p)+'" onerror="vidFail(this)"></video></figure>';
+  return '<figure>' + img(p, alt, "thumb") + '</figure>';
+}
+function caseHtml(w){
+  const groups = (w.groups||[]).map(g =>
+    '<section class="grp"><h3>'+esc(g.h)+'</h3>'+(g.p?'<p>'+esc(g.p)+'</p>':'')+
+    (g.files && g.files.length ? '<div class="gal">'+g.files.map(f => media(w.dir, f, g.h)).join("")+'</div>' : '')+'</section>').join("");
+  const links = (w.links||[]).map(l => '<p class="lk"><a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a></p>').join("");
+  return '<button class="x" type="button" onclick="this.closest(\'dialog\').close()">Close</button>'+
+    '<span class="pill">'+esc(w.t)+'</span><h2 class="script cs-title">'+esc(w.n)+'</h2>'+
+    '<p class="meta">'+esc(w.r)+', '+esc(w.d)+'</p><p class="res">'+esc(w.res)+'</p><p class="what">'+esc(w.what)+'</p>'+links+groups;
+}
+function cardHtml(w, k){
+  const pic = w.cover ? img(w.cover, w.n, "cover") : '<div class="miss">Add a cover image</div>';
+  return '<article class="card"><div class="cv">'+pic+'</div><span class="pill">'+esc(w.t)+'</span><h3>'+esc(w.n)+'</h3>'+
+    '<p class="meta">'+esc(w.r)+', '+esc(w.d)+'</p><p class="res">'+esc(w.res)+'</p>'+
+    '<button class="open" type="button" data-i="'+k+'">View case study</button></article>';
+}
+function creativeHtml(c){
+  const pic = c.img ? img("creative/"+c.img, c.h, "cover") : '<div class="miss">Add an image or link</div>';
+  const inner = '<div class="cv">'+pic+'</div><h3>'+esc(c.h)+'</h3>';
+  return '<article class="card">'+(c.link ? '<a href="'+esc(c.link)+'" target="_blank" rel="noopener">'+inner+'</a>' : inner)+'</article>';
+}
+
+const grid = document.getElementById("grid"), cgrid = document.getElementById("creative-grid");
+const caseEl = document.getElementById("case"), lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+function render(f){
+  grid.innerHTML = works.map((w,k) => ({w,k})).filter(o => f==="all" || o.w.t===f).map(o => cardHtml(o.w, o.k)).join("");
+}
+cgrid.innerHTML = creative.map(creativeHtml).join("");
+grid.addEventListener("click", e => {
+  const b = e.target.closest(".open"); if(!b) return;
+  caseEl.innerHTML = caseHtml(works[+b.dataset.i]); caseEl.showModal(); caseEl.scrollTop = 0;
+});
+caseEl.addEventListener("click", e => {
+  const t = e.target.closest("img.thumb"); if(!t) return;
+  lbImg.src = t.src; lbImg.alt = t.alt; lb.showModal();
+});
+lb.addEventListener("click", () => lb.close());
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
   render(b.dataset.f);
 }));
 render("all");
