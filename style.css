@@ -141,3 +141,6 @@ a.x{text-decoration:none;display:inline-block}
 .casepage{position:relative;background:var(--paper);color:var(--ink);padding:34px;margin:44px auto 56px;max-width:980px;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
 .casepage .x{float:none;position:static;margin-bottom:14px}
 @media (max-width:600px){.casepage{padding:20px 16px;margin-top:24px}}
+.cv.v{aspect-ratio:auto;background:#000}
+.cv.v video{display:block;width:100%;max-height:480px;object-fit:contain;background:#000}
+.cv:empty{min-height:120px}
