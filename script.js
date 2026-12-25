@@ -1,7 +1,7 @@
 /* =====================================================================
    แก้ผลงานที่นี่ (ไฟล์เดียวควบคุมส่วน Works และ Creative work)
    ---------------------------------------------------------------------
-   id    = ชื่อสั้นภาษาอังกฤษสำหรับลิงก์หน้าผลงาน (case.html#kat) ห้ามซ้ำ ไม่มีเว้นวรรค
+   id    = ชื่อสั้นภาษาอังกฤษสำหรับลิงก์หน้าผลงาน (case#kat) ห้ามซ้ำ ไม่มีเว้นวรรค
    t     = หมวด: Marketing / AE / Branding (ต้องสะกดตรงนี้เท่านั้น ปุ่มกรองจับคู่ตามคำนี้)
    n,r,d = ชื่อโปรเจกต์ / ตำแหน่ง / ช่วงเวลา
    res   = ผลลัพธ์ที่เป็นตัวเลข     what = สิ่งที่ทำ
@@ -44,14 +44,14 @@ const works = [
     files:["prink_AE_intern"]}
   ], links:[]},
 
- {id:"bot", t:"Marketing", n:"Bank of Thailand", r:"Public Relations Communications Intern", d:"Aug 2026 to present",
+ {id:"bot", t:"Marketing", n:"Bank of Thailand", r:"Intern, Communication Strategy and Corporate Relations", d:"Aug 2026 to present",
   dir:"bot", cover:"bot/bot-3",
-  res:"20+ video and graphic pieces produced and published for the bank’s channels.",
-  what:"Filmed, edited and published video and graphic content, led the short recap videos for AM2026 Thailand and analyzes performance across the bank’s digital platforms.",
+  res:"20+ videos and graphics shot, edited and published for the Bank of Thailand’s channels, from daily event coverage to a TikTok campaign.",
+  what:"I help a central bank show up the way a brand does online. I plan, shoot, edit and publish its content, run campaign promotion, and track how each piece performs across the bank’s digital platforms.",
   groups:[
-   {h:"BOT Highlight: AM2026 (IMF–World Bank Group Annual Meetings)", p:"Shot and edited video on every day of the event, published fast to keep up with the situation, build engagement and win attention from other media.", files:[]},
-   {h:"Khon Thai Chai Ngoen Pen campaign", p:"A short-video contest on TikTok, run with TikTok. I looked after the campaign and its online promotion under a senior mentor, and designed the sample content, the clip guidelines and the PR from the start.", files:[]},
-   {h:"Homegrown", p:"Shot and edited the video and planned how a person representing the Bank of Thailand is presented.", files:[]},
+   {h:"AM2026: IMF–World Bank Group Annual Meetings", p:"Filmed and edited every day of the event and published fast, so the bank’s own footage kept pace with the news, built engagement and competed with other media for attention.", files:[]},
+   {h:"Khon Thai Chai Ngoen Pen campaign", p:"A short-video contest on TikTok, run with TikTok. I looked after the campaign and its online promotion, and built it from the start: sample content, clip guidelines and the PR plan, with a senior mentor.", files:[]},
+   {h:"Homegrown", p:"Shot and edited the video and planned how the person representing the Bank of Thailand is presented on screen.", files:[]},
    {h:"Behind the scenes", p:"On site and on the job.", files:["bot-1","bot-2","bot-3","bot-4","bot-5","bot-6","bot-7"]}
   ],
   links:[{label:"Video work from the internship (Google Drive folder)", url:"https://drive.google.com/drive/folders/1AbOzlWIAn7H0bMDyC0gg4x-9-EqxwtIS?usp=share_link"}]},
@@ -118,7 +118,7 @@ function caseHtml(w, page){
     '<section class="grp"><h3>'+esc(g.h)+'</h3>'+(g.p?'<p>'+esc(g.p)+'</p>':'')+
     (g.files && g.files.length ? '<div class="gal">'+g.files.map(f => media(w.dir, f, g.h)).join("")+'</div>' : '')+'</section>').join("");
   const links = (w.links||[]).map(l => '<p class="lk"><a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a></p>').join("");
-  return (page ? '<a class="x" href="index.html#works">Back to works</a>' : '')+
+  return (page ? '<a class="x" href="./#works">Back to works</a>' : '')+
     '<span class="pill">'+esc(w.t)+'</span><h2 class="script cs-title">'+esc(w.n)+'</h2>'+
     '<p class="meta">'+esc(w.r)+', '+esc(w.d)+'</p><p class="res">'+esc(w.res)+'</p><p class="what">'+esc(w.what)+'</p>'+links+groups;
 }
@@ -126,7 +126,7 @@ function cardHtml(w, k){
   const pic = w.cover ? img(w.cover, w.n, "cover") : ph("Add a cover image");
   return '<article class="card"><div class="cv">'+pic+'</div><span class="pill">'+esc(w.t)+'</span><h3>'+esc(w.n)+'</h3>'+
     '<p class="meta">'+esc(w.r)+', '+esc(w.d)+'</p><p class="res">'+esc(w.res)+'</p>'+
-    '<a class="open" href="case.html#'+esc(w.id)+'">View case study</a></article>';
+    '<a class="open" href="case#'+esc(w.id)+'">View case study</a></article>';
 }
 function creativeHtml(c){
   let pic;
