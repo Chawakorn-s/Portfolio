@@ -19,7 +19,7 @@ const works = [
   what:"Set up the Instagram, Facebook, LINE and TikTok accounts from scratch, wrote the social media plan, produced graphics, photography and short-form video, prepared influencer briefs, tracked reach, engagement and conversion, and ran event marketing for the grand opening.",
   groups:[
    {h:"Graphics for the venue", p:"Posters and lineup graphics I designed for the venue’s events and social channels.",
-    files:["kat-1","kat-11","kat-12","kat-13","kat-15"]},
+    files:["kat-1","kat-11","kat-12","kat-13"]},
    {h:"Video content", p:"Short-form videos I shot, edited and published.",
     files:["kat-17.mp4","kat-18.mp4","kat-19.mp4","kat-20.mp4","kat-21.mp4"]},
    {h:"KOL and model photography", p:"Photos I took of models and KOLs during the event.",
